@@ -1,0 +1,125 @@
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+
+import 'task.dart';
+import 'calendar/calendar_widget.dart';
+import 'button_time_picker.dart';
+
+typedef OnCreateTask = void Function(Task value);
+
+class TaskFormView extends StatefulWidget {
+  const TaskFormView({super.key, this.task, this.onCreateTask});
+
+  static const routeName = '/task';
+  final Task? task;
+  final OnCreateTask? onCreateTask;
+
+  @override
+  State<TaskFormView> createState() => _TaskFormState();
+}
+
+class _TaskFormState extends State<TaskFormView> {
+
+  final TextEditingController _titleController = TextEditingController();
+  final TextEditingController _descriptionController = TextEditingController();
+  DateTime? _selectedDate;
+  TimeOfDay? _selectedTime;
+
+  bool formValidation(){
+    //Mellor quedaría acumulando todos os errores e mostralos todos cos bordes rojos
+    if(_selectedDate == null){
+      //Mostrar mensaje
+      return false;
+    }
+
+    if(_selectedTime == null){
+      //Mostrar mensaje
+      return false;
+    }
+
+    return true;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    _titleController.text = widget.task==null?'':widget.task!.title;
+    _descriptionController.text = widget.task==null?'':(widget.task!.description==null?'':widget.task!.description!);
+    _selectedDate = widget.task?.date;
+    _selectedTime = widget.task == null?null:TimeOfDay.fromDateTime(widget.task!.date);
+
+    return Scaffold(
+        appBar: AppBar(
+          title: Text(AppLocalizations.of(context)!.createTaskTitle),
+          backgroundColor: Theme.of(context).primaryColorLight,
+          actions: [
+            IconButton(
+              onPressed: () {
+                if(formValidation()){
+                  _selectedDate = _selectedDate!.copyWith(hour: _selectedTime!.hour, minute: _selectedTime!.minute);
+                  if(widget.task != null){
+                    widget.task!.title = _titleController.text;
+                    widget.task!.description = _descriptionController.text;
+                    widget.task!.date = _selectedDate!;
+                  }else{
+                    widget.onCreateTask!(Task(id: 10, title: _titleController.text, progressValue: 0.8, date: _selectedDate!));
+                  }
+                  Navigator.pop(context);
+                }
+              },
+              icon: Icon(
+                CupertinoIcons.check_mark,
+                color: Theme.of(context).textTheme.bodyLarge!.color,
+              ),
+            ),
+          ],
+        ),
+        body: ListView(
+          children: [
+            const Padding(padding: EdgeInsets.only(top: 8)),
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 4, horizontal: 10),
+              child: CupertinoTextField(
+                controller: _titleController,
+                placeholder: AppLocalizations.of(context)!.title,
+                padding: const EdgeInsets.all(10),
+                maxLength: 35,
+                style: Theme.of(context).primaryTextTheme.bodyLarge,
+                //decoration: BoxDecoration(border: Border.all(color: Colors.red), borderRadius: const BorderRadius.all(Radius.circular(8))),
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 10),
+              child: CupertinoTextField(
+                controller: _descriptionController,
+                placeholder: AppLocalizations.of(context)!.description,
+                padding: const EdgeInsets.all(10),
+                maxLines: 5,
+                style: Theme.of(context).primaryTextTheme.bodyLarge,
+                textAlign: TextAlign.justify,
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 0, horizontal: 10),
+              child: CustomCalendar(taskDate: widget.task?.date, selectedDateCallBack: (value) => _selectedDate = value),
+            ),
+            const Padding(padding: EdgeInsets.only(top: 14)),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Padding(
+                  padding: const EdgeInsets.only(right: 8.0),
+                  child: Text('${AppLocalizations.of(context)!.time}:'),
+                ),
+                ButtonTimePicker(taskTime: widget.task==null?null:TimeOfDay.fromDateTime(widget.task!.date),selectedTimeCallBack: (value) => _selectedTime = value,),
+              ],
+            ),
+            const Padding(
+              padding: EdgeInsets.only(right: 8.0),
+            ),
+          ],
+        ),
+        backgroundColor: Theme.of(context).primaryColor,
+      );
+  }
+}

@@ -1,0 +1,68 @@
+{
+    "@@locale": "en",
+
+    "appTitle":"Remminder App",
+    "@appTitle": {
+        "description": "Name of the application"
+    },
+
+    "helloWorld": "Hello World!",
+    "@helloWorld": {
+        "description": "The conventional newborn programmer greeting"
+    },
+
+    "tooltipFloatingActionButton": "Add a new task to the list",
+    "@tooltipFloatingActionButton":{
+        "description": "Tooltip of the main floating action button that adds a new task to the list"
+    },
+
+    "settings": "Settings",
+    "@settings":{
+        "description": "Title of the settings page"
+    },
+
+    "searchBarPlaceholder": "Search",
+    "@searchBarPlaceholder": {
+        "description": "SearchBar placeholder"
+    },
+
+    "createTaskTitle": "Create task",
+    "@createTaskTitle":{
+        "description": "Title of the view about create a new task"
+    },
+    "time":"Time",
+    "title":"Title",
+    "description":"Description",
+    "datePickerButtonPlaceholder":"Open time picker",
+    "@datePickerButtonPlaceholder":{
+        "description": "Placeholder for the button wich displays the time picker dialog"
+    },
+    "loginTitle": "Login",
+    "@loginTitle":{
+        "description": "Login screen title"
+    },
+    "emailLabel": "Email",
+    "@emailLabel":{
+        "description": "Email placeholder"
+    },
+    "passwordLabel": "Password",
+    "@passwordLabel":{
+        "description": "Pasword placeholder"
+    },
+    "submitLabel": "Submit",
+    "@submitLabel":{
+        "description": "Submit placeholder"
+    },
+    "loginWithGoogleLabel": "Log in with Google",
+    "noAccountLabel": "Don't have an account?",
+    "signupButtonLabel": "Sign up here",
+    "succesfulLoginWithGoogle": "Google login completed successfully",
+    "errorLoginWithGoogle": "Error signing in with Google",
+    "alreadySignedInWithGoogle": "You have already signed in with Google",
+    "weakPassword": "The password is too weak",
+    "emailAlreadyInUse": "The email is already in use",
+    "forgotPasswordLabel": "Forgot your password?",
+    "resetPasswordLabel": "Reset password",
+    "resetPasswordEmailSent": "The password reset email has been sent successfully",
+    "errorSendingResetEmail": "An error ocurred sending the password reset email"
+}

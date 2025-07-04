@@ -1,0 +1,54 @@
+{
+  "project_info": {
+    "project_number": "823380048630",
+    "project_id": "reminderapp-2630e",
+    "storage_bucket": "reminderapp-2630e.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:823380048630:android:bd359a030e62fe76b0cad7",
+        "android_client_info": {
+          "package_name": "com.isma.app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "823380048630-frafmvasg04nu1n7m54iu92ob2ltpbf9.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.isma.app",
+            "certificate_hash": "7d353395fbf77c54b056c6d585810ace0fd75795"
+          }
+        },
+        {
+          "client_id": "823380048630-vo8djic7prh1g6dg72oqobd6og7rd6b2.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCchxrgyQ3yMXakLin-Vsy5gBN3FWpCNo8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "823380048630-vo8djic7prh1g6dg72oqobd6og7rd6b2.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "823380048630-v8mimchdk8ieo3agvdg9d57n75ubm8lj.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.reminderApp"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

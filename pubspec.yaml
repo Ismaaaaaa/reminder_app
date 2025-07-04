@@ -1,0 +1,32 @@
+name: reminder_app
+description: "An app to remmind certain tasks created by the user."
+publish_to: 'none'
+version: 0.1.0
+
+environment:
+  sdk: ^3.5.0
+
+dependencies:
+  cupertino_icons: ^1.0.8
+  firebase_auth: ^5.2.0
+  firebase_core: ^3.4.0
+  google_sign_in: ^6.1.4
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  intl: any
+  loader_overlay: ^4.0.1
+  table_calendar: ^3.1.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+flutter:
+  assets:
+    - assets/images/
+  uses-material-design: true
+  generate: true
+

@@ -1,0 +1,162 @@
+import 'package:flutter/foundation.dart' show kIsWeb;
+import 'package:flutter/material.dart';
+import 'package:firebase_auth/firebase_auth.dart';
+import 'package:loader_overlay/loader_overlay.dart';
+import 'package:reminder_app/src/home/home_view.dart';
+import 'package:google_sign_in/google_sign_in.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'dart:developer' as developer;
+
+class AuthServices {
+  static final auth = FirebaseAuth.instance;
+
+  static createUser(
+    BuildContext context,
+    String name,
+    String email,
+    String pass,
+  ) async {
+    context.loaderOverlay.show();
+    try {
+      final userCredential = await auth.createUserWithEmailAndPassword(
+        email: email,
+        password: pass,
+      );
+      await userCredential.user?.updateDisplayName(name);
+    } on FirebaseAuthException catch (e) {
+      if (e.code == 'weak-password' && context.mounted) {
+        showMsg(context, AppLocalizations.of(context)!.weakPassword);
+      } else if (e.code == "email-already-in-use" && context.mounted) {
+        showMsg(context, AppLocalizations.of(context)!.emailAlreadyInUse);
+      }
+    }
+
+    if (context.mounted) {
+      context.loaderOverlay.hide();
+    }
+  }
+
+  static login(BuildContext context, String email, String pass) async {
+    context.loaderOverlay.show();
+
+    try {
+      await auth.signInWithEmailAndPassword(
+        email: email,
+        password: pass,
+      );
+      if (context.mounted) {
+        showMsg(context, "Inicio de sesión exitoso");
+        Navigator.of(context).popAndPushNamed(HomeView.routeName);
+      }
+    } on FirebaseAuthException catch (e) {
+      if (e.code == "INVALID_LOGIN_CREDENTIALS" && context.mounted) {
+        showMsg(context, "Credenciales de inicio de sesión incorrectos");
+      } else if (context.mounted) {
+        showMsg(context, "Credenciales de inicio de sesión incorrectos");
+      }
+    }
+    if (context.mounted) {
+      context.loaderOverlay.hide();
+    }
+  }
+
+  static showMsg(context, String msg) {
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(msg)));
+  }
+
+  static void loginWithGoogle(BuildContext context) async {
+    context.loaderOverlay.show();
+
+    if (FirebaseAuth.instance.currentUser != null) {
+      if (context.mounted) {
+        showMsg(
+            context, AppLocalizations.of(context)!.alreadySignedInWithGoogle);
+        Navigator.of(context).popAndPushNamed(HomeView.routeName);
+        context.loaderOverlay.hide();
+      }
+      return;
+    }
+
+    if (kIsWeb) {
+      // Si estamos en la web, usamos signInWithPopup
+      await FirebaseAuth.instance
+          .signInWithPopup(GoogleAuthProvider())
+          .then((userCredential) {
+        if (context.mounted) {
+          showMsg(
+              context, AppLocalizations.of(context)!.succesfulLoginWithGoogle);
+          Navigator.of(context).popAndPushNamed(HomeView.routeName);
+        }
+      }).catchError((error) {
+        if (context.mounted) {
+          developer.log(
+              "${AppLocalizations.of(context)!.errorLoginWithGoogle}: $error");
+          showMsg(context, AppLocalizations.of(context)!.errorLoginWithGoogle);
+        }
+      }).whenComplete(() {
+        if (context.mounted) {
+          context.loaderOverlay.hide();
+        }
+      });
+    } else {
+      // Si estamos en móvil, usamos el flujo de Google Sign-In
+      final GoogleSignInAccount? googleUser = await GoogleSignIn().signIn();
+
+      if (googleUser == null) {
+        if (context.mounted) context.loaderOverlay.hide();
+        return;
+      }
+
+      // Obtain the auth details from the request
+      final GoogleSignInAuthentication googleAuth =
+          await googleUser.authentication;
+
+      // Create a new credential
+      final credential = GoogleAuthProvider.credential(
+        accessToken: googleAuth.accessToken,
+        idToken: googleAuth.idToken,
+      );
+
+      // Sign in to Firebase with the credential
+      await FirebaseAuth.instance
+          .signInWithCredential(credential)
+          .then((userCredential) {
+        if (context.mounted) {
+          showMsg(
+              context, AppLocalizations.of(context)!.succesfulLoginWithGoogle);
+          Navigator.of(context).popAndPushNamed(HomeView.routeName);
+        }
+      }).catchError((error) {
+        if (context.mounted) {
+          developer.log(
+              "${AppLocalizations.of(context)!.errorLoginWithGoogle}: $error");
+          showMsg(context, AppLocalizations.of(context)!.errorLoginWithGoogle);
+        }
+      }).whenComplete(() {
+        if (context.mounted) {
+          context.loaderOverlay.hide();
+        }
+      });
+    }
+  }
+
+  static void sendResetPasswordEmail(BuildContext context, String email) async {
+    context.loaderOverlay.show();
+
+    // Validar el correo electrónico
+
+    await auth.sendPasswordResetEmail(email: email).then((userCredential) {
+      if (context.mounted) {
+        showMsg(context, AppLocalizations.of(context)!.resetPasswordEmailSent);
+      }
+    }).catchError((error) {
+      if (context.mounted) {
+        showMsg(context, AppLocalizations.of(context)!.errorSendingResetEmail);
+      }
+    }).whenComplete(() {
+      if (context.mounted) {
+        context.loaderOverlay.hide();
+      }
+    });
+  }
+}
