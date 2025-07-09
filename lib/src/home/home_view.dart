@@ -13,7 +13,7 @@ class HomeView extends StatefulWidget {
       this.taskList = const <Task>[],
       });
 
-  static const routeName = '/';
+  static const routeName = '/home';
   final SettingsController settingsController;
   final List<Task> taskList;
 

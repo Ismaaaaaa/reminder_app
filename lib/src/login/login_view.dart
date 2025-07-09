@@ -9,34 +9,36 @@ class LoginView extends StatelessWidget {
 
   static const routeName = 'login';
 
-  void _showEmailDialog(BuildContext parentContext) {
+  void _showPasswordResetDialog(BuildContext parentContext) {
     final TextEditingController emailController = TextEditingController();
 
     showDialog(
       context: parentContext,
       builder: (context) {
         return AlertDialog(
-          title: const Text('Ingresa tu correo'),
+          title: Text(AppLocalizations.of(context)!.resetPasswordDialogTitle),
           content: TextField(
             controller: emailController,
             keyboardType: TextInputType.emailAddress,
-            decoration: const InputDecoration(
-              hintText: 'correo@ejemplo.com',
-            ),
+            decoration: InputDecoration(
+              labelText: AppLocalizations.of(context)!.emailLabel,
+              border: const OutlineInputBorder(),
+              prefixIcon: const Icon(Icons.email),
+            )
           ),
           actions: [
             TextButton(
               onPressed: () {
                 Navigator.of(context).pop(); // Cierra el diálogo
               },
-              child: const Text('Cancelar'),
+              child: Text(AppLocalizations.of(context)!.cancelLabel),
             ),
             ElevatedButton(
               onPressed: () {
                 AuthServices.sendResetPasswordEmail(parentContext, emailController.text);
                 Navigator.of(context).pop(); // Cierra el diálogo
               },
-              child: const Text('Aceptar'),
+              child: Text(AppLocalizations.of(context)!.submitLabel),
             ),
           ],
         );
@@ -97,7 +99,7 @@ class LoginView extends StatelessWidget {
                       child: CupertinoButton.filled(
                         child: Text(AppLocalizations.of(context)!.submitLabel),
                         onPressed: () {
-                          AuthServices.login(
+                          AuthServices.loginWithEmail(
                               context, emailController.text, passController.text);
                         },
                       ),
@@ -133,7 +135,7 @@ class LoginView extends StatelessWidget {
                   Text(AppLocalizations.of(context)!.forgotPasswordLabel),
                   CupertinoButton(
                     child: Text(AppLocalizations.of(context)!.resetPasswordLabel),
-                    onPressed: () => _showEmailDialog(context),
+                    onPressed: () => _showPasswordResetDialog(context),
                   ),
                 ],
               ),

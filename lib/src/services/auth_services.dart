@@ -2,7 +2,7 @@ import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:loader_overlay/loader_overlay.dart';
-import 'package:reminder_app/src/home/home_view.dart';
+import 'package:reminder_app/src/app_view.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'dart:developer' as developer;
@@ -23,6 +23,11 @@ class AuthServices {
         password: pass,
       );
       await userCredential.user?.updateDisplayName(name);
+      if (context.mounted) {
+        Navigator.of(context).popUntil((route) => route.isFirst);
+        Navigator.of(context).popAndPushNamed(AppView.routeName);
+        showMsg(context, AppLocalizations.of(context)!.accountCreated);
+      }
     } on FirebaseAuthException catch (e) {
       if (e.code == 'weak-password' && context.mounted) {
         showMsg(context, AppLocalizations.of(context)!.weakPassword);
@@ -36,7 +41,21 @@ class AuthServices {
     }
   }
 
-  static login(BuildContext context, String email, String pass) async {
+  static loginWithEmail(BuildContext context, String email, String pass) async {
+
+    email = email.trim();
+    pass = pass.trim();
+
+    if (email.isEmpty || pass.isEmpty) {
+      showMsg(context, AppLocalizations.of(context)!.fillAllFields);
+      return;
+    }
+
+    if (!RegExp(r"^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$").hasMatch(email)) {
+      showMsg(context, AppLocalizations.of(context)!.invalidEmail);
+      return;
+    }
+
     context.loaderOverlay.show();
 
     try {
@@ -46,7 +65,8 @@ class AuthServices {
       );
       if (context.mounted) {
         showMsg(context, "Inicio de sesión exitoso");
-        Navigator.of(context).popAndPushNamed(HomeView.routeName);
+        Navigator.of(context).popUntil((route) => route.isFirst);
+        Navigator.of(context).popAndPushNamed(AppView.routeName);
       }
     } on FirebaseAuthException catch (e) {
       if (e.code == "INVALID_LOGIN_CREDENTIALS" && context.mounted) {
@@ -67,25 +87,15 @@ class AuthServices {
   static void loginWithGoogle(BuildContext context) async {
     context.loaderOverlay.show();
 
-    if (FirebaseAuth.instance.currentUser != null) {
-      if (context.mounted) {
-        showMsg(
-            context, AppLocalizations.of(context)!.alreadySignedInWithGoogle);
-        Navigator.of(context).popAndPushNamed(HomeView.routeName);
-        context.loaderOverlay.hide();
-      }
-      return;
-    }
-
     if (kIsWeb) {
       // Si estamos en la web, usamos signInWithPopup
       await FirebaseAuth.instance
           .signInWithPopup(GoogleAuthProvider())
           .then((userCredential) {
         if (context.mounted) {
-          showMsg(
-              context, AppLocalizations.of(context)!.succesfulLoginWithGoogle);
-          Navigator.of(context).popAndPushNamed(HomeView.routeName);
+          showMsg(context, AppLocalizations.of(context)!.succesfulLoginWithGoogle);
+          Navigator.of(context).popUntil((route) => route.isFirst);
+          Navigator.of(context).popAndPushNamed(AppView.routeName);
         }
       }).catchError((error) {
         if (context.mounted) {
@@ -124,7 +134,8 @@ class AuthServices {
         if (context.mounted) {
           showMsg(
               context, AppLocalizations.of(context)!.succesfulLoginWithGoogle);
-          Navigator.of(context).popAndPushNamed(HomeView.routeName);
+          Navigator.of(context).popUntil((route) => route.isFirst);
+          Navigator.of(context).popAndPushNamed(AppView.routeName);
         }
       }).catchError((error) {
         if (context.mounted) {
@@ -158,5 +169,35 @@ class AuthServices {
         context.loaderOverlay.hide();
       }
     });
+  }
+
+  static void singUpWithEmail(
+    BuildContext context,
+    String name,
+    String email,
+    String pass,
+    String passRep,
+  ) async {
+    pass = pass.trim();
+    passRep = passRep.trim();
+    name = name.trim();
+    email = email.trim();
+
+    if (name.isEmpty || email.isEmpty || pass.isEmpty || passRep.isEmpty) {
+      showMsg(context, AppLocalizations.of(context)!.fillAllFields);
+      return;
+    }
+
+    if (!RegExp(r"^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$").hasMatch(email)) {
+      showMsg(context, AppLocalizations.of(context)!.invalidEmail);
+      return;
+    }
+
+    if (pass != passRep) {
+      showMsg(context, AppLocalizations.of(context)!.passwordsDontMatch);
+      return;
+    }
+
+    await createUser(context, name, email, pass);
   }
 }

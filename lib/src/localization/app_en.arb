@@ -41,6 +41,10 @@
     "@loginTitle":{
         "description": "Login screen title"
     },
+    "nameLabel": "Name",
+    "@nameLabel":{
+        "description": "Name placeholder"
+    },
     "emailLabel": "Email",
     "@emailLabel":{
         "description": "Email placeholder"
@@ -49,20 +53,34 @@
     "@passwordLabel":{
         "description": "Pasword placeholder"
     },
+    "repeatPasswordLabel": "Repeat password",
+    "@repeatPasswordLabel":{
+        "description": "Repeat password placeholder"
+    },
     "submitLabel": "Submit",
     "@submitLabel":{
         "description": "Submit placeholder"
     },
     "loginWithGoogleLabel": "Log in with Google",
     "noAccountLabel": "Don't have an account?",
+    "registerTitle": "Sign up",
     "signupButtonLabel": "Sign up here",
     "succesfulLoginWithGoogle": "Google login completed successfully",
     "errorLoginWithGoogle": "Error signing in with Google",
-    "alreadySignedInWithGoogle": "You have already signed in with Google",
     "weakPassword": "The password is too weak",
     "emailAlreadyInUse": "The email is already in use",
     "forgotPasswordLabel": "Forgot your password?",
     "resetPasswordLabel": "Reset password",
     "resetPasswordEmailSent": "The password reset email has been sent successfully",
-    "errorSendingResetEmail": "An error ocurred sending the password reset email"
+    "errorSendingResetEmail": "An error ocurred sending the password reset email",
+    "accountCreated": "Account created successfully",
+    "passwordsDontMatch": "Passwords don't match",
+    "fillAllFields": "It's necessary to fill all fields",
+    "invalidEmail": "Invalid email",
+    "signUpWithGoogleLabel": "Sign up with Google",
+    "resetPasswordDialogTitle": "Enter your email",
+    "cancelLabel": "Cancel",
+    "home": "Home",
+    "calendar": "Calendar",
+    "setting": "Settings"
 }
