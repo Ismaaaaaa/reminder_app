@@ -145,6 +145,12 @@ class LoginView extends StatelessWidget {
       ),
       bottomNavigationBar: Card(
           margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 0),
+          shape: const RoundedRectangleBorder(
+            borderRadius: BorderRadius.only(
+              topLeft: Radius.circular(16),
+              topRight: Radius.circular(16),
+            ),
+          ),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [

@@ -62,7 +62,7 @@ class _TaskFormState extends State<TaskFormView> {
                     widget.task!.description = _descriptionController.text;
                     widget.task!.date = _selectedDate!;
                   }else{
-                    widget.onCreateTask!(Task(id: 10, title: _titleController.text, progressValue: 0.8, date: _selectedDate!));
+                    widget.onCreateTask!(Task(id: 10, title: _titleController.text, progressValue: 0.8, date: _selectedDate!, description: _descriptionController.text));
                   }
                   Navigator.pop(context);
                 }

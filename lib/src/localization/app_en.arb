@@ -82,5 +82,7 @@
     "cancelLabel": "Cancel",
     "home": "Home",
     "calendar": "Calendar",
-    "setting": "Settings"
+    "setting": "Settings",
+    "signOutSuccess": "Signed out successfully",
+    "signOutError": "An error ocurred while signed out"
 }

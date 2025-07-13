@@ -37,5 +37,7 @@
     "cancelLabel": "Cancelar",
     "home": "Inicio",
     "calendar": "Calendario",
-    "setting": "Ajustes"
+    "setting": "Ajustes",
+    "signOutSuccess": "Sesión cerrada correctamente",
+    "signOutError": "Ha ocurrido un error al cerrar la sesión"
 }

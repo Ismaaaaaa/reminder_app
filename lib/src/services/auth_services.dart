@@ -7,6 +7,8 @@ import 'package:google_sign_in/google_sign_in.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'dart:developer' as developer;
 
+import 'package:reminder_app/src/login/login_view.dart';
+
 class AuthServices {
   static final auth = FirebaseAuth.instance;
 
@@ -199,5 +201,24 @@ class AuthServices {
     }
 
     await createUser(context, name, email, pass);
+  }
+
+  static void signOut(BuildContext context) async {
+    context.loaderOverlay.show();
+    await auth.signOut().then((value) {
+      if (context.mounted) {
+        Navigator.of(context).popUntil((route) => route.isFirst);
+        Navigator.of(context).popAndPushNamed(LoginView.routeName);
+        showMsg(context, AppLocalizations.of(context)!.signOutSuccess);
+      }
+    }).catchError((error) {
+      if (context.mounted) {
+        showMsg(context, AppLocalizations.of(context)!.signOutError);
+      }
+    }).whenComplete(() {
+      if (context.mounted) {
+        context.loaderOverlay.hide();
+      }
+    });
   }
 }

@@ -1,4 +1,6 @@
-import 'package:flutter/widgets.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:reminder_app/src/calendar/main_calendar_widget.dart';
 
 class CalendarView extends StatelessWidget{
   const CalendarView({super.key});
@@ -7,13 +9,24 @@ class CalendarView extends StatelessWidget{
 
   @override
   Widget build(BuildContext context) {
-    return const Center(
-      child: Center(
-        child: Text(
-          "Calendar View",
-          style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
-        ),
+    
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(AppLocalizations.of(context)!.calendar),
+        titleTextStyle: Theme.of(context).textTheme.headlineMedium,
+        backgroundColor: Theme.of(context).primaryColorLight,
+        centerTitle: true,
       ),
+      backgroundColor: Theme.of(context).primaryColor,
+      body: const MainCalendar(),
+      floatingActionButton: FloatingActionButton(
+        backgroundColor: Theme.of(context).primaryColorLight,
+        onPressed: ()  async {
+        },
+        tooltip: AppLocalizations.of(context)!.tooltipFloatingActionButton,
+        child: const Icon(Icons.add),
+      ),
+      floatingActionButtonLocation: FloatingActionButtonLocation.endFloat,
     );
   }
 }

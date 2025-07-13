@@ -12,11 +12,7 @@ class MainListView extends StatelessWidget {
     return ListView.builder(
       restorationId: "main_list_view",
       itemCount: taskList.length,
-      itemBuilder:  (context, index){
-        final task = taskList[index];
-
-        return ListViewItem(task: task, index: index,);
-      },
+      itemBuilder:  (context, index) => ListViewItem(task: taskList[index], index: index,),
       padding: const EdgeInsets.fromLTRB(8, 14, 8, 18),
     );
   }
