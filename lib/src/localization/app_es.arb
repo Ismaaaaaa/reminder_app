@@ -39,5 +39,8 @@
     "calendar": "Calendario",
     "setting": "Ajustes",
     "signOutSuccess": "Sesión cerrada correctamente",
-    "signOutError": "Ha ocurrido un error al cerrar la sesión"
+    "signOutError": "Ha ocurrido un error al cerrar la sesión",
+    "lightTheme": "Claro",
+    "darkTheme": "Oscuro",
+    "systemTheme": "Sistema"
 }

@@ -84,5 +84,8 @@
     "calendar": "Calendar",
     "setting": "Settings",
     "signOutSuccess": "Signed out successfully",
-    "signOutError": "An error ocurred while signed out"
+    "signOutError": "An error ocurred while signed out",
+    "lightTheme": "Light",
+    "darkTheme": "Dark",
+    "systemTheme": "System"
 }

@@ -16,24 +16,24 @@ final _kEventSource = {
     DateTime.utc(kFirstDay.year, kFirstDay.month, item * 5): List.generate(
       item % 4 + 1,
       (index) => Task(
-        id: index + 2,
+        id: "${index + 2}",
         title: 'Event $item | ${index + 1}',
-        progressValue: 0.5,
-        date: DateTime.utc(kFirstDay.year, kFirstDay.month, item * 5),
+        dueDate: DateTime.utc(kFirstDay.year, kFirstDay.month, item * 5),
+        creationDate: DateTime.now()
       ),
     )
 }..addAll({
     kToday: [
       Task(
-          id: 0,
+          id: '0',
           title: "Today's Event 1",
-          progressValue: 0.5,
-          date: DateTime.now()),
+          dueDate: DateTime.now(),
+          creationDate: DateTime.now()),
       Task(
-          id: 0,
+          id: '1',
           title: "Today's Event 2",
-          progressValue: 0.75,
-          date: DateTime.now()),
+          dueDate: DateTime.now(),
+          creationDate: DateTime.now()),
     ],
   });
 
@@ -51,5 +51,5 @@ List<DateTime> daysInRange(DateTime first, DateTime last) {
 }
 
 final kToday = DateTime.now();
-final kFirstDay = DateTime(kToday.year, kToday.month - 3, kToday.day);
-final kLastDay = DateTime(kToday.year, kToday.month + 3, kToday.day);
+final kFirstDay = DateTime(kToday.year, kToday.month - 1, kToday.day);
+final kLastDay = DateTime(kToday.year, kToday.month + 4, kToday.day);

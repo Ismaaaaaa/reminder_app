@@ -46,7 +46,7 @@ class DefaultFirebaseOptions {
     messagingSenderId: '823380048630',
     projectId: 'reminderapp-2630e',
     authDomain: 'reminderapp-2630e.firebaseapp.com',
-    storageBucket: 'reminderapp-2630e.appspot.com',
+    storageBucket: 'reminderapp-2630e.firebasestorage.app',
     measurementId: 'G-18471GEBPC',
   );
 
@@ -55,7 +55,7 @@ class DefaultFirebaseOptions {
     appId: '1:823380048630:android:bd359a030e62fe76b0cad7',
     messagingSenderId: '823380048630',
     projectId: 'reminderapp-2630e',
-    storageBucket: 'reminderapp-2630e.appspot.com',
+    storageBucket: 'reminderapp-2630e.firebasestorage.app',
   );
 
   static const FirebaseOptions ios = FirebaseOptions(
@@ -63,7 +63,9 @@ class DefaultFirebaseOptions {
     appId: '1:823380048630:ios:39adeb7892b35a3eb0cad7',
     messagingSenderId: '823380048630',
     projectId: 'reminderapp-2630e',
-    storageBucket: 'reminderapp-2630e.appspot.com',
+    storageBucket: 'reminderapp-2630e.firebasestorage.app',
+    androidClientId: '823380048630-frafmvasg04nu1n7m54iu92ob2ltpbf9.apps.googleusercontent.com',
+    iosClientId: '823380048630-v8mimchdk8ieo3agvdg9d57n75ubm8lj.apps.googleusercontent.com',
     iosBundleId: 'com.example.reminderApp',
   );
 
@@ -72,7 +74,9 @@ class DefaultFirebaseOptions {
     appId: '1:823380048630:ios:39adeb7892b35a3eb0cad7',
     messagingSenderId: '823380048630',
     projectId: 'reminderapp-2630e',
-    storageBucket: 'reminderapp-2630e.appspot.com',
+    storageBucket: 'reminderapp-2630e.firebasestorage.app',
+    androidClientId: '823380048630-frafmvasg04nu1n7m54iu92ob2ltpbf9.apps.googleusercontent.com',
+    iosClientId: '823380048630-v8mimchdk8ieo3agvdg9d57n75ubm8lj.apps.googleusercontent.com',
     iosBundleId: 'com.example.reminderApp',
   );
 
@@ -82,7 +86,8 @@ class DefaultFirebaseOptions {
     messagingSenderId: '823380048630',
     projectId: 'reminderapp-2630e',
     authDomain: 'reminderapp-2630e.firebaseapp.com',
-    storageBucket: 'reminderapp-2630e.appspot.com',
+    storageBucket: 'reminderapp-2630e.firebasestorage.app',
     measurementId: 'G-0SNDRDM2VH',
   );
+
 }

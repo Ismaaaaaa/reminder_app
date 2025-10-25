@@ -2,7 +2,6 @@ import 'dart:collection';
 
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
-import 'package:reminder_app/src/home/listview_item.dart';
 import 'package:reminder_app/src/tasks/task.dart';
 import 'package:table_calendar/table_calendar.dart';
 import 'package:reminder_app/src/tasks/calendar/utils.dart';
@@ -169,7 +168,13 @@ class _MainCalendarState extends State<MainCalendar> {
                   itemCount: value.length,
                   itemBuilder: (context, index) {
                     final task = value[index];
-                    return ListViewItem(task: task, index: index,);
+                    return ListTile(
+                      key: Key('task_${task.id}'),
+                      title: Text(task.title),
+                      subtitle: Text(DateFormat.yMMMd().format(task.dueDate)),
+                    );
+                    ///TODO: ! !! !  ! ! !///
+                    //return ListViewItem(task: task, index: index,);
                   },
                 );
               },

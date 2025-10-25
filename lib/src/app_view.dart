@@ -37,7 +37,7 @@ class _AppViewState extends State<AppView> {
           taskList: widget.taskList,
         ), // Home view with the task list passed in
         const CalendarView(),
-        const SettingsView(),
+        SettingsView(settingsController: widget.settingsController),
       ];
 
   String get _bottomNavTooltips {
@@ -73,31 +73,10 @@ class _AppViewState extends State<AppView> {
         children: _views, // Use the list of views defined above
         onPageChanged: (int index) {
           setState(() {
-            _selectedIndex =
-                index; // Update the selected index when the page changes
+            _selectedIndex = index; // Update the selected index when the page changes
           });
         },
       ),
-      /*bottomNavigationBar: BottomNavigationBar(
-        items: [
-          BottomNavigationBarItem(
-            icon: const Icon(Icons.home),
-            label: AppLocalizations.of(context)!.home,
-          ),
-          BottomNavigationBarItem(icon: 
-            const Icon(Icons.calendar_month),
-            label: AppLocalizations.of(context)!.calendar,
-          ),
-          BottomNavigationBarItem(
-            icon: const Icon(Icons.settings),
-            label: AppLocalizations.of(context)!.settings,
-          ),
-        ],
-        currentIndex: _selectedIndex, // Set the current index to the selected index
-        onTap: (int index) {
-          _pageController.animateToPage(index, duration: const Duration(milliseconds: 300), curve: Curves.easeOut);
-        },
-      ),*/
       backgroundColor: Theme.of(context).primaryColor,
       bottomNavigationBar: SafeArea(
         minimum: const EdgeInsets.symmetric(horizontal: 8, vertical: 16),

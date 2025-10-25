@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
@@ -17,28 +18,7 @@ class MyApp extends StatefulWidget {
   MyApp({super.key, required this.settingsController});
 
   final SettingsController settingsController;
-  final List<Task> taskList = <Task>[
-    Task(
-        id: 1,
-        title: "Tarea 1",
-        progressValue: 0.3,
-        description: "Lorem ipsum amor...",
-        date: DateTime.now()),
-    Task(
-      id: 2,
-      title: "Tarea 2",
-      progressValue: 0.7,
-      description: "Lorem ipsum amor...",
-      date: DateTime.now(),
-    ),
-    Task(
-      id: 3,
-      title: "Tarea 3",
-      progressValue: 0.55,
-      description: "Lorem ipsum amor...",
-      date: DateTime.now(),
-    ),
-  ];
+  final List<Task> taskList = <Task>[];
 
   @override
   State<MyApp> createState() => _MyAppState();
@@ -47,6 +27,18 @@ class MyApp extends StatefulWidget {
 class _MyAppState extends State<MyApp> {
 
   late StreamSubscription<User?> user;
+
+
+Future<void> addTaskFireStore(Task task) async {
+  final uid = FirebaseAuth.instance.currentUser!.uid;
+  await FirebaseFirestore.instance.collection('tasks').add({
+    'title': task.title,
+    'description': task.description,
+    'dueDate': task.dueDate,
+    'creationDate': task.creationDate,
+    'userId': uid, // Importante para reglas
+  });
+}
 
   @override
   void initState() {
@@ -80,6 +72,7 @@ class _MyAppState extends State<MyApp> {
       builder: (BuildContext context, Widget? child) {
         return GlobalLoaderOverlay(
           child: MaterialApp(
+            debugShowCheckedModeBanner: false,
             onGenerateTitle: (BuildContext context) =>
                 AppLocalizations.of(context)!.appTitle,
             localizationsDelegates: const [
@@ -117,7 +110,10 @@ class _MyAppState extends State<MyApp> {
                       final args = routeSettings.arguments as dynamic;
                       return TaskFormView(
                         task: args == null ? null : widget.taskList[args['index']],
-                        onCreateTask: (value) => widget.taskList.add(value),
+                        onCreateTask: (value) {
+                          addTaskFireStore(value);
+                          setState(() {}); 
+                        },
                       );
                     case SignUpView.routeName:
                       return const SignUpView();

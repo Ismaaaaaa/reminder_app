@@ -1,15 +1,16 @@
 class Task {
-  late int id;
+  late String? id;
   late String title;
   late String? description;
   late double progressValue;
-  late DateTime date;
+  late DateTime dueDate;
+  late DateTime creationDate;
 
   Task({
-    required this.id,
+    this.id,
     required this.title,
-    required this.progressValue,
-    required this.date,
+    required this.dueDate,
+    required this.creationDate,
     this.description,
   });
 }

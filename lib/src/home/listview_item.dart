@@ -1,12 +1,14 @@
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 import 'package:reminder_app/src/tasks/task.dart';
 import 'package:reminder_app/src/tasks/task_form_view.dart';
 
 class ListViewItem extends StatefulWidget {
-  const ListViewItem({super.key, required this.task, required this.index});
+  const ListViewItem({super.key, required this.task, required this.index, this.onDelete});
 
   final Task task;
   final int index;
+  final Function(String id)? onDelete;
   
   @override
   State<ListViewItem> createState() => _ListViewItemState();
@@ -36,7 +38,6 @@ class _ListViewItemState extends State<ListViewItem> {
         onTap: () async {
           if (_isNavigating) return; // evita taps dobles
           _isNavigating = true;
-          
           await Navigator.pushNamed(
             context,
             TaskFormView.routeName,
@@ -48,14 +49,21 @@ class _ListViewItemState extends State<ListViewItem> {
           });
         },
         textColor: Colors.black,
-        title: Text(widget.task.title),
-        subtitle: LinearProgressIndicator(
-          value: widget.task.progressValue,
-          color: Theme.of(context).primaryColorDark,
-          backgroundColor: Theme.of(context).primaryColorLight,
-          borderRadius: BorderRadius.circular(8),
-          minHeight: 6,
+        title: Text(widget.task.title,
+            style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+          ),
+        subtitle: Text(
+          'Deadline at: ${DateFormat.yMd(Localizations.localeOf(context).toString()).format(widget.task.dueDate)} ${DateFormat.Hm(Localizations.localeOf(context).toString()).format(widget.task.dueDate)}',
+          style: const TextStyle(fontSize: 14, color: Colors.grey),
         ),
+        trailing: widget.onDelete != null
+            ? IconButton(
+                icon: const Icon(Icons.delete, color: Colors.grey),
+                onPressed: () {
+                  widget.onDelete!(widget.task.id!);
+                },
+              )
+            : null,
       ),
     );
   }

@@ -45,8 +45,8 @@ class _TaskFormState extends State<TaskFormView> {
   Widget build(BuildContext context) {
     _titleController.text = widget.task==null?'':widget.task!.title;
     _descriptionController.text = widget.task==null?'':(widget.task!.description==null?'':widget.task!.description!);
-    _selectedDate = widget.task?.date;
-    _selectedTime = widget.task == null?null:TimeOfDay.fromDateTime(widget.task!.date);
+    _selectedDate = widget.task?.dueDate;
+    _selectedTime = widget.task == null?null:TimeOfDay.fromDateTime(widget.task!.dueDate);
 
     return Scaffold(
         appBar: AppBar(
@@ -56,13 +56,20 @@ class _TaskFormState extends State<TaskFormView> {
             IconButton(
               onPressed: () {
                 if(formValidation()){
-                  _selectedDate = _selectedDate!.copyWith(hour: _selectedTime!.hour, minute: _selectedTime!.minute);
+                  _selectedDate = DateTime(
+                    _selectedDate!.year,
+                    _selectedDate!.month,
+                    _selectedDate!.day,
+                    _selectedTime!.hour,
+                    _selectedTime!.minute,
+                  );
+
                   if(widget.task != null){
                     widget.task!.title = _titleController.text;
                     widget.task!.description = _descriptionController.text;
-                    widget.task!.date = _selectedDate!;
+                    widget.task!.dueDate = _selectedDate!;
                   }else{
-                    widget.onCreateTask!(Task(id: 10, title: _titleController.text, progressValue: 0.8, date: _selectedDate!, description: _descriptionController.text));
+                    widget.onCreateTask!(Task(title: _titleController.text, dueDate: _selectedDate!, description: _descriptionController.text, creationDate: DateTime.now()));
                   }
                   Navigator.pop(context);
                 }
@@ -101,7 +108,7 @@ class _TaskFormState extends State<TaskFormView> {
             ),
             Padding(
               padding: const EdgeInsets.symmetric(vertical: 0, horizontal: 10),
-              child: CustomCalendar(taskDate: widget.task?.date, selectedDateCallBack: (value) => _selectedDate = value),
+              child: CustomCalendar(taskDate: widget.task?.dueDate, selectedDateCallBack: (value) => _selectedDate = value),
             ),
             const Padding(padding: EdgeInsets.only(top: 14)),
             Row(
@@ -111,7 +118,7 @@ class _TaskFormState extends State<TaskFormView> {
                   padding: const EdgeInsets.only(right: 8.0),
                   child: Text('${AppLocalizations.of(context)!.time}:'),
                 ),
-                ButtonTimePicker(taskTime: widget.task==null?null:TimeOfDay.fromDateTime(widget.task!.date),selectedTimeCallBack: (value) => _selectedTime = value,),
+                ButtonTimePicker(taskTime: widget.task==null?null:TimeOfDay.fromDateTime(widget.task!.dueDate),selectedTimeCallBack: (value) => _selectedTime = value,),
               ],
             ),
             const Padding(
