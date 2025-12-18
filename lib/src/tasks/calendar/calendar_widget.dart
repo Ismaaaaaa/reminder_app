@@ -15,15 +15,41 @@ class CustomCalendar extends StatefulWidget {
 }
 
 class _CustomCalendarState extends State<CustomCalendar> {
-  DateTime _focusedDay = DateTime.now();
+  late DateTime _focusedDay;
   DateTime? _selectedDate;
   
   @override
+  void initState() {
+    super.initState();
+    // Inicializar _focusedDay basado en taskDate o fecha actual
+    _focusedDay = widget.taskDate ?? DateTime.now();
+  }
+
+  @override
+  void didUpdateWidget(CustomCalendar oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    // Si taskDate cambió externamente, actualizar _focusedDay
+    if (widget.taskDate != oldWidget.taskDate && widget.taskDate != null) {
+      setState(() {
+        _focusedDay = widget.taskDate!;
+      });
+    }
+  }
+  
+  @override
   Widget build(BuildContext context) {
+    // Validar que focusedDay esté dentro del rango válido
+    DateTime focusedDay = _focusedDay;
+    if (focusedDay.isBefore(kFirstDay)) {
+      focusedDay = kFirstDay;
+    } else if (focusedDay.isAfter(kLastDay)) {
+      focusedDay = kLastDay;
+    }
+
     return TableCalendar(
       firstDay: kFirstDay,
       lastDay: kLastDay,
-      focusedDay: widget.taskDate??_focusedDay,
+      focusedDay: focusedDay,
       calendarFormat: CalendarFormat.month,
       availableGestures: AvailableGestures.horizontalSwipe,
       locale: Localizations.localeOf(context).toString(),
@@ -40,18 +66,17 @@ class _CustomCalendarState extends State<CustomCalendar> {
         return isSameDay(_selectedDate ?? widget.taskDate, day);
       },
       onDaySelected: (selectedDay, focusedDay) {
-        if (!isSameDay(selectedDay, _selectedDate)) {
-          // Call `setState()` when updating the selected day
-          setState(() {
-            _selectedDate = selectedDay;
-            _focusedDay = focusedDay;
-          });
-          widget.selectedDateCallBack!(selectedDay);
-        }
+        setState(() {
+          _selectedDate = selectedDay;
+          _focusedDay = focusedDay;
+        });
+        widget.selectedDateCallBack!(selectedDay);
       },
       onPageChanged: (focusedDay) {
-        // No need to call `setState()` here
-        _focusedDay = focusedDay;
+        // Actualizar _focusedDay cuando el usuario navega entre meses
+        setState(() {
+          _focusedDay = focusedDay;
+        });
       },
     );
   }

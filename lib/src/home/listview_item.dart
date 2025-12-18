@@ -4,11 +4,18 @@ import 'package:reminder_app/src/tasks/task.dart';
 import 'package:reminder_app/src/tasks/task_form_view.dart';
 
 class ListViewItem extends StatefulWidget {
-  const ListViewItem({super.key, required this.task, required this.index, this.onDelete});
+  const ListViewItem({
+    super.key,
+    required this.task,
+    required this.index,
+    this.onDelete,
+    this.onTaskChanged,
+  });
 
   final Task task;
   final int index;
   final Function(String id)? onDelete;
+  final VoidCallback? onTaskChanged;
   
   @override
   State<ListViewItem> createState() => _ListViewItemState();
@@ -41,8 +48,11 @@ class _ListViewItemState extends State<ListViewItem> {
           await Navigator.pushNamed(
             context,
             TaskFormView.routeName,
-            arguments: <String, int>{'index': widget.index},
+            arguments: widget.task,
           );
+
+          // Notificar que la tarea cambió
+          widget.onTaskChanged?.call();
 
           setState(() {
             _isNavigating = false;

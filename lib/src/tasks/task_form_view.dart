@@ -1,6 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:reminder_app/l10n/app_localizations.dart';
 
 import 'task.dart';
 import 'calendar/calendar_widget.dart';
@@ -65,9 +66,15 @@ class _TaskFormState extends State<TaskFormView> {
                   );
 
                   if(widget.task != null){
-                    widget.task!.title = _titleController.text;
-                    widget.task!.description = _descriptionController.text;
-                    widget.task!.dueDate = _selectedDate!;
+                    // Actualizar tarea existente en Firestore
+                    FirebaseFirestore.instance
+                        .collection('tasks')
+                        .doc(widget.task!.id)
+                        .update({
+                          'title': _titleController.text,
+                          'description': _descriptionController.text,
+                          'dueDate': Timestamp.fromDate(_selectedDate!),
+                        });
                   }else{
                     widget.onCreateTask!(Task(title: _titleController.text, dueDate: _selectedDate!, description: _descriptionController.text, creationDate: DateTime.now()));
                   }

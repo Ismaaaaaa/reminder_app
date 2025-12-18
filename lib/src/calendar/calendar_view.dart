@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:reminder_app/l10n/app_localizations.dart';
 import 'package:reminder_app/src/calendar/main_calendar_widget.dart';
+import 'package:reminder_app/src/tasks/task_form_view.dart';
 
 class CalendarView extends StatelessWidget{
   const CalendarView({super.key});
@@ -21,7 +22,8 @@ class CalendarView extends StatelessWidget{
       body: const MainCalendar(),
       floatingActionButton: FloatingActionButton(
         backgroundColor: Theme.of(context).primaryColorLight,
-        onPressed: ()  async {
+        onPressed: () async {
+          await Navigator.pushNamed(context, TaskFormView.routeName);
         },
         tooltip: AppLocalizations.of(context)!.tooltipFloatingActionButton,
         child: const Icon(Icons.add),

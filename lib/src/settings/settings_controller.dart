@@ -16,15 +16,20 @@ class SettingsController with ChangeNotifier {
   // Make ThemeMode a private variable so it is not updated directly without
   // also persisting the changes with the SettingsService.
   late ThemeMode _themeMode;
+  late Locale? _locale;
 
   // Allow Widgets to read the user's preferred ThemeMode.
   ThemeMode get themeMode => _themeMode;
+  
+  // Allow Widgets to read the user's preferred Locale.
+  Locale? get locale => _locale;
 
   /// Load the user's settings from the SettingsService. It may load from a
   /// local database or the internet. The controller only knows it can load the
   /// settings from the service.
   Future<void> loadSettings() async {
     _themeMode = await _settingsService.themeMode();
+    _locale = null; // Por ahora, null significa usar el idioma del sistema
 
     // Important! Inform listeners a change has occurred.
     notifyListeners();
@@ -54,5 +59,20 @@ class SettingsController with ChangeNotifier {
     } else {
       await updateThemeMode(ThemeMode.light);
     }
+  }
+
+  /// Update and persist the Locale based on the user's selection.
+  Future<void> updateLocale(Locale? newLocale) async {
+    // Do not perform any work if new and old Locale are identical
+    if (newLocale == _locale) return;
+
+    // Otherwise, store the new Locale in memory
+    _locale = newLocale;
+
+    // Important! Inform listeners a change has occurred.
+    notifyListeners();
+
+    // Persist the changes (we'll store it in SharedPreferences)
+    await _settingsService.updateLocale(newLocale);
   }
 }

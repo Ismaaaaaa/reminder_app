@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:reminder_app/l10n/app_localizations.dart';
 import 'package:reminder_app/src/settings/settings_controller.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:reminder_app/src/services/auth_services.dart';
 
 class SettingsView extends StatelessWidget {
@@ -56,17 +56,12 @@ class SettingsView extends StatelessWidget {
                 "Language",
                 style: Theme.of(context).textTheme.bodyLarge,
               ),
-              subtitle: Row(
-                children: [
-                  Text(
-                    "Inglés",
-                    style: Theme.of(context).textTheme.bodyMedium,
-                  ),
-                  const SizedBox(width: 8),
-                ],
+              subtitle: Text(
+                _getLanguageName(settingsController.locale),
+                style: Theme.of(context).textTheme.bodyMedium,
               ),
               onTap: () {
-                // Implement language change functionality
+                _showLanguageDialog(context);
               },
             ),
           ),
@@ -75,7 +70,7 @@ class SettingsView extends StatelessWidget {
             children: [
               const SizedBox(height: 8),
               Text(
-                "Theme Mode",
+                AppLocalizations.of(context)!.themeText,
                 style: Theme.of(context).textTheme.bodyLarge,
               ),
               CustomSegmentedButton(settingsController: settingsController,),
@@ -95,13 +90,13 @@ class SettingsView extends StatelessWidget {
                       backgroundColor: Colors.red,
                       foregroundColor: Colors.white,
                     ),
-                    child: const Row(
+                    child: Row(
                       children: [
-                        Icon(Icons.delete),
-                        SizedBox(
+                        const Icon(Icons.delete),
+                        const SizedBox(
                           width: 8,
                         ),
-                        Text("Delete Account")
+                        Text(AppLocalizations.of(context)!.deleteAcountText)
                       ],
                     )),
                 ElevatedButton(
@@ -112,13 +107,13 @@ class SettingsView extends StatelessWidget {
                       backgroundColor: Colors.white,
                       foregroundColor: Colors.red,
                     ),
-                    child: const Row(
+                    child: Row(
                       children: [
-                        Icon(Icons.logout),
-                        SizedBox(
+                        const Icon(Icons.logout),
+                        const SizedBox(
                           width: 8,
                         ),
-                        Text("Logout")
+                        Text(AppLocalizations.of(context)!.signOutText)
                       ],
                     )),
               ],
@@ -126,6 +121,54 @@ class SettingsView extends StatelessWidget {
           ),
         ],
       ),
+    );
+  }
+
+  String _getLanguageName(Locale? locale) {
+    if (locale == null) {
+      return "System Language";
+    } else if (locale.languageCode == 'en') {
+      return "English";
+    } else if (locale.languageCode == 'es') {
+      return "Español";
+    }
+    return "Unknown";
+  }
+
+  void _showLanguageDialog(BuildContext context) {
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return AlertDialog(
+          title: Text(AppLocalizations.of(context)!.selectLanguage),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              ListTile(
+                title: Text(AppLocalizations.of(context)!.languageSystemDefault),
+                onTap: () {
+                  settingsController.updateLocale(null);
+                  Navigator.pop(context);
+                },
+              ),
+              ListTile(
+                title: Text(AppLocalizations.of(context)!.languageEnglish),
+                onTap: () {
+                  settingsController.updateLocale(const Locale('en'));
+                  Navigator.pop(context);
+                },
+              ),
+              ListTile(
+                title: Text(AppLocalizations.of(context)!.languageSpanish),
+                onTap: () {
+                  settingsController.updateLocale(const Locale('es'));
+                  Navigator.pop(context);
+                },
+              ),
+            ],
+          ),
+        );
+      },
     );
   }
 }

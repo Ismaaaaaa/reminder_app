@@ -3,9 +3,9 @@ import 'dart:async';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:loader_overlay/loader_overlay.dart';
+import 'package:reminder_app/l10n/app_localizations.dart';
 import 'package:reminder_app/src/login/login_view.dart';
 import 'package:reminder_app/src/login/register_view.dart';
 import 'package:reminder_app/src/tasks/task_form_view.dart';
@@ -85,6 +85,7 @@ Future<void> addTaskFireStore(Task task) async {
               Locale("en"), //English
               Locale("es"), //Spanish
             ],
+            locale: widget.settingsController.locale,
             theme: ThemeData(
               primaryColor: Colors.lightBlue,
               //textTheme: GoogleFonts.loraTextTheme(),
@@ -109,7 +110,7 @@ Future<void> addTaskFireStore(Task task) async {
                     case TaskFormView.routeName:
                       final args = routeSettings.arguments as dynamic;
                       return TaskFormView(
-                        task: args == null ? null : widget.taskList[args['index']],
+                        task: args is Task ? args : null,
                         onCreateTask: (value) {
                           addTaskFireStore(value);
                           setState(() {}); 

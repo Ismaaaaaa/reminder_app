@@ -5,6 +5,9 @@ import 'package:intl/intl.dart';
 import 'package:reminder_app/src/tasks/task.dart';
 import 'package:table_calendar/table_calendar.dart';
 import 'package:reminder_app/src/tasks/calendar/utils.dart';
+import 'package:firebase_auth/firebase_auth.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:reminder_app/src/home/listview_item.dart';
 
 class MainCalendar extends StatefulWidget {
   const MainCalendar({super.key});
@@ -22,17 +25,79 @@ class _MainCalendarState extends State<MainCalendar> {
   );
 
   late PageController _pageController;
+  late LinkedHashMap<DateTime, List<Task>> _events;
   CalendarFormat _calendarFormat = CalendarFormat.month;
   RangeSelectionMode _rangeSelectionMode = RangeSelectionMode.toggledOff;
   DateTime? _rangeStart;
   DateTime? _rangeEnd;
+  bool _isLoading = true;
 
   @override
   void initState() {
     super.initState();
 
+    _events = LinkedHashMap<DateTime, List<Task>>(
+      equals: isSameDay,
+      hashCode: getHashCode,
+    );
+
     _selectedDays.add(_focusedDay.value);
     _selectedEvents = ValueNotifier(_getEventsForDay(_focusedDay.value));
+    _loadEventsFromFirestore();
+  }
+
+  Future<void> _loadEventsFromFirestore() async {
+    try {
+      final userId = FirebaseAuth.instance.currentUser?.uid;
+      if (userId == null) return;
+
+      final snapshot = await FirebaseFirestore.instance
+          .collection('tasks')
+          .where('userId', isEqualTo: userId)
+          .get();
+
+      setState(() {
+        _events.clear();
+        for (var doc in snapshot.docs) {
+          final task = Task(
+            id: doc.id,
+            title: doc['title'] ?? 'No Title',
+            description: doc['description'] ?? '',
+            dueDate: (doc['dueDate'] as Timestamp).toDate(),
+            creationDate: (doc['creationDate'] as Timestamp).toDate(),
+          );
+
+          // Crear una fecha sin hora para agrupar por día
+          final dateKey = DateTime(
+            task.dueDate.year,
+            task.dueDate.month,
+            task.dueDate.day,
+          );
+
+          if (_events[dateKey] == null) {
+            _events[dateKey] = [];
+          }
+          _events[dateKey]!.add(task);
+        }
+        _isLoading = false;
+        
+        // Actualizar eventos según la selección actual
+        if (_rangeStart != null && _rangeEnd != null) {
+          _selectedEvents.value = _getEventsForRange(_rangeStart!, _rangeEnd!);
+        } else if (_selectedDays.isNotEmpty) {
+          _selectedEvents.value = _getEventsForDays(_selectedDays);
+        } else {
+          _selectedEvents.value = _getEventsForDay(_focusedDay.value);
+        }
+      });
+    } catch (e) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Error loading tasks: $e')),
+        );
+      }
+      setState(() => _isLoading = false);
+    }
   }
 
   @override
@@ -46,7 +111,7 @@ class _MainCalendarState extends State<MainCalendar> {
       _selectedDays.isNotEmpty || _rangeStart != null || _rangeEnd != null;
 
   List<Task> _getEventsForDay(DateTime day) {
-    return kEvents[day] ?? [];
+    return _events[day] ?? [];
   }
 
   List<Task> _getEventsForDays(Iterable<DateTime> days) {
@@ -97,6 +162,10 @@ class _MainCalendarState extends State<MainCalendar> {
 
   @override
   Widget build(BuildContext context) {
+    if (_isLoading) {
+      return const Center(child: CircularProgressIndicator());
+    }
+
     return Column(
       children: [
         ValueListenableBuilder<DateTime>(
@@ -168,13 +237,14 @@ class _MainCalendarState extends State<MainCalendar> {
                   itemCount: value.length,
                   itemBuilder: (context, index) {
                     final task = value[index];
-                    return ListTile(
-                      key: Key('task_${task.id}'),
-                      title: Text(task.title),
-                      subtitle: Text(DateFormat.yMMMd().format(task.dueDate)),
+                    return ListViewItem(
+                      task: task,
+                      index: index,
+                      onTaskChanged: () {
+                        // Recargar datos cuando una tarea cambió
+                        _loadEventsFromFirestore();
+                      },
                     );
-                    ///TODO: ! !! !  ! ! !///
-                    //return ListViewItem(task: task, index: index,);
                   },
                 );
               },

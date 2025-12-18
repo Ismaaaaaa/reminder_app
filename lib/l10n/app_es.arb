@@ -42,5 +42,13 @@
     "signOutError": "Ha ocurrido un error al cerrar la sesión",
     "lightTheme": "Claro",
     "darkTheme": "Oscuro",
-    "systemTheme": "Sistema"
+    "systemTheme": "Sistema",
+    "noTasksMessage": "No hay tareas disponibles. Haz clic en el botón + para añadir una nueva tarea.",
+    "selectLanguage": "Seleccionar idioma",
+    "languageEnglish": "Inglés",
+    "languageSpanish": "Español",
+    "languageSystemDefault": "Predeterminado del sistema",
+    "deleteAcountText":"Borrar cuenta",
+    "signOutText":"Cerrar sesión",
+    "themeText": "Tema"
 }

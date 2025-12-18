@@ -87,5 +87,13 @@
     "signOutError": "An error ocurred while signed out",
     "lightTheme": "Light",
     "darkTheme": "Dark",
-    "systemTheme": "System"
+    "systemTheme": "System",
+    "noTasksMessage": "No tasks available. Click the + button to add a new task.",
+    "selectLanguage": "Select language",
+    "languageEnglish": "English",
+    "languageSpanish": "Spanish",
+    "languageSystemDefault": "System default",
+    "deleteAcountText":"Delete Account",
+    "signOutText":"Sign Out",
+    "themeText": "Theme"
 }

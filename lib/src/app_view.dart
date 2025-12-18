@@ -1,5 +1,5 @@
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
+import 'package:reminder_app/l10n/app_localizations.dart';
 import 'package:reminder_app/src/calendar/calendar_view.dart';
 import 'package:reminder_app/src/home/home_view.dart';
 import 'package:reminder_app/src/settings/settings_controller.dart';
