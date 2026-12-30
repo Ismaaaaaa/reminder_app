@@ -87,10 +87,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get resetPasswordLabel => 'Reset password';
 
   @override
-  String get resetPasswordEmailSent => 'The password reset email has been sent successfully';
+  String get resetPasswordEmailSent =>
+      'The password reset email has been sent successfully';
 
   @override
-  String get errorSendingResetEmail => 'An error ocurred sending the password reset email';
+  String get errorSendingResetEmail =>
+      'An error ocurred sending the password reset email';
 
   @override
   String get accountCreated => 'Account created successfully';
@@ -138,7 +140,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get systemTheme => 'System';
 
   @override
-  String get noTasksMessage => 'No tasks available. Click the + button to add a new task.';
+  String get noTasksMessage =>
+      'No tasks available. Click the + button to add a new task.';
 
   @override
   String get selectLanguage => 'Select language';
@@ -160,4 +163,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get themeText => 'Theme';
+
+  @override
+  String get language => 'Language';
 }

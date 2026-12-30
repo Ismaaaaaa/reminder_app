@@ -53,11 +53,11 @@ class SettingsView extends StatelessWidget {
               ),
               leading: const Icon(Icons.language),
               title: Text(
-                "Language",
+                AppLocalizations.of(context)!.language,
                 style: Theme.of(context).textTheme.bodyLarge,
               ),
               subtitle: Text(
-                _getLanguageName(settingsController.locale),
+                _getLanguageName(settingsController.locale, context),
                 style: Theme.of(context).textTheme.bodyMedium,
               ),
               onTap: () {
@@ -73,7 +73,9 @@ class SettingsView extends StatelessWidget {
                 AppLocalizations.of(context)!.themeText,
                 style: Theme.of(context).textTheme.bodyLarge,
               ),
-              CustomSegmentedButton(settingsController: settingsController,),
+              CustomSegmentedButton(
+                settingsController: settingsController,
+              ),
             ],
           ),
           Expanded(child: Container()),
@@ -124,13 +126,13 @@ class SettingsView extends StatelessWidget {
     );
   }
 
-  String _getLanguageName(Locale? locale) {
+  String _getLanguageName(Locale? locale, BuildContext context) {
     if (locale == null) {
-      return "System Language";
+      return AppLocalizations.of(context)!.languageSystemDefault;
     } else if (locale.languageCode == 'en') {
-      return "English";
+      return AppLocalizations.of(context)!.languageEnglish;
     } else if (locale.languageCode == 'es') {
-      return "Español";
+      return AppLocalizations.of(context)!.languageSpanish;
     }
     return "Unknown";
   }
@@ -145,7 +147,8 @@ class SettingsView extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               ListTile(
-                title: Text(AppLocalizations.of(context)!.languageSystemDefault),
+                title:
+                    Text(AppLocalizations.of(context)!.languageSystemDefault),
                 onTap: () {
                   settingsController.updateLocale(null);
                   Navigator.pop(context);
@@ -185,31 +188,30 @@ class CustomSegmentedButton extends StatefulWidget {
 class _CustomSegmentedButtonState extends State<CustomSegmentedButton> {
   @override
   Widget build(BuildContext context) {
-
     Set<ThemeMode> selected = {widget.settingsController.themeMode};
 
     return SegmentedButton(
-                  segments: [
-                    ButtonSegment(
-                      value: ThemeMode.light,
-                      label: Text(AppLocalizations.of(context)!.lightTheme),
-                    ),
-                    ButtonSegment(
-                      value: ThemeMode.dark,
-                      label: Text(AppLocalizations.of(context)!.darkTheme),
-                    ),
-                    ButtonSegment(
-                      value: ThemeMode.system,
-                      label: Text(AppLocalizations.of(context)!.systemTheme),
-                    ),
-                  ],
-                  selected: selected,
-                  onSelectionChanged: (newSelection) {
-                    // Implement theme mode change functionality
-                    widget.settingsController.updateThemeMode(newSelection.first);
-                    setState(() {
-                      selected = newSelection;
-                    });
-                  });
+        segments: [
+          ButtonSegment(
+            value: ThemeMode.light,
+            label: Text(AppLocalizations.of(context)!.lightTheme),
+          ),
+          ButtonSegment(
+            value: ThemeMode.dark,
+            label: Text(AppLocalizations.of(context)!.darkTheme),
+          ),
+          ButtonSegment(
+            value: ThemeMode.system,
+            label: Text(AppLocalizations.of(context)!.systemTheme),
+          ),
+        ],
+        selected: selected,
+        onSelectionChanged: (newSelection) {
+          // Implement theme mode change functionality
+          widget.settingsController.updateThemeMode(newSelection.first);
+          setState(() {
+            selected = newSelection;
+          });
+        });
   }
 }

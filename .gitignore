@@ -41,3 +41,12 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+key.properties
+*.jks
+*.keystore
+*firebase-adminsdk*.json
+.env
+google-services.json
+GoogleService-Info.plist
+firebase_options.dart

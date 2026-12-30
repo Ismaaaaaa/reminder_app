@@ -16,7 +16,7 @@ class ListViewItem extends StatefulWidget {
   final int index;
   final Function(String id)? onDelete;
   final VoidCallback? onTaskChanged;
-  
+
   @override
   State<ListViewItem> createState() => _ListViewItemState();
 }
@@ -59,11 +59,12 @@ class _ListViewItemState extends State<ListViewItem> {
           });
         },
         textColor: Colors.black,
-        title: Text(widget.task.title,
-            style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
-          ),
+        title: Text(
+          widget.task.title,
+          style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+        ),
         subtitle: Text(
-          'Deadline at: ${DateFormat.yMd(Localizations.localeOf(context).toString()).format(widget.task.dueDate)} ${DateFormat.Hm(Localizations.localeOf(context).toString()).format(widget.task.dueDate)}',
+          '${DateFormat.yMd(Localizations.localeOf(context).toString()).format(widget.task.dueDate)} ${DateFormat.Hm(Localizations.localeOf(context).toString()).format(widget.task.dueDate)}',
           style: const TextStyle(fontSize: 14, color: Colors.grey),
         ),
         trailing: widget.onDelete != null

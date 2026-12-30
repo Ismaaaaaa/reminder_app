@@ -87,10 +87,12 @@ class AppLocalizationsEs extends AppLocalizations {
   String get resetPasswordLabel => 'Restablecer contraseña';
 
   @override
-  String get resetPasswordEmailSent => 'Se ha enviado el correo para restablecer la contraseña';
+  String get resetPasswordEmailSent =>
+      'Se ha enviado el correo para restablecer la contraseña';
 
   @override
-  String get errorSendingResetEmail => 'Se produjo un error al enviar el correo de restablecimiento de la contraseña';
+  String get errorSendingResetEmail =>
+      'Se produjo un error al enviar el correo de restablecimiento de la contraseña';
 
   @override
   String get accountCreated => 'Cuenta creada correctamente';
@@ -138,7 +140,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get systemTheme => 'Sistema';
 
   @override
-  String get noTasksMessage => 'No hay tareas disponibles. Haz clic en el botón + para añadir una nueva tarea.';
+  String get noTasksMessage =>
+      'No hay tareas disponibles. Haz clic en el botón + para añadir una nueva tarea.';
 
   @override
   String get selectLanguage => 'Seleccionar idioma';
@@ -160,4 +163,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get themeText => 'Tema';
+
+  @override
+  String get language => 'Idioma';
 }
